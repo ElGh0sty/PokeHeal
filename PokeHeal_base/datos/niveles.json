@@ -1,0 +1,53 @@
+{
+ "_ayuda": "Orden de los niveles. 'inicio' es donde aparece el jugador al entrar al nivel.",
+ "niveles": [
+  {
+   "numero": 1,
+   "id": "nivel_1",
+   "titulo": "Nivel 1 (por definir)",
+   "responsable": "Angelo Espinoza",
+   "inicio": {
+    "mapa": "n1_inicio",
+    "x": 5,
+    "y": 6,
+    "dir": "arriba"
+   }
+  },
+  {
+   "numero": 2,
+   "id": "nivel_2",
+   "titulo": "Nivel 2 (por definir)",
+   "responsable": "Yerai Chalacan",
+   "inicio": {
+    "mapa": "n2_inicio",
+    "x": 5,
+    "y": 6,
+    "dir": "arriba"
+   }
+  },
+  {
+   "numero": 3,
+   "id": "nivel_3",
+   "titulo": "Nivel 3 (por definir)",
+   "responsable": "Luis Yepez",
+   "inicio": {
+    "mapa": "n3_inicio",
+    "x": 5,
+    "y": 6,
+    "dir": "arriba"
+   }
+  },
+  {
+   "numero": 4,
+   "id": "nivel_4",
+   "titulo": "Nivel 4 (por definir)",
+   "responsable": "Jordy Rivas",
+   "inicio": {
+    "mapa": "n4_inicio",
+    "x": 5,
+    "y": 6,
+    "dir": "arriba"
+   }
+  }
+ ]
+}

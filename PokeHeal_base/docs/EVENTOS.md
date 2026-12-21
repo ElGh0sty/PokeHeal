@@ -31,3 +31,7 @@ En cualquier texto, `{jugador}` se reemplaza por el nombre que eligió quien jue
 ## Añadir un efecto de perspectiva nuevo
 
 Los efectos viven en `scripts/mundo/perspectiva.gd`. Añade un caso en `activar` con su propio shader o filtro y úsalo desde un evento (`perspectiva`) o desde una zona del mapa (campo `"perspectiva"`).
+
+## Niveles
+- `{"completar_nivel": N}`: marca el nivel N como completado y lleva al inicio del siguiente (ver `docs/EQUIPO.md`).
+- `{"ir_nivel": N}`: salta al inicio del nivel N.

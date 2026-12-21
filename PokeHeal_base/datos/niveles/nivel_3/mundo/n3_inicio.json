@@ -1,0 +1,33 @@
+{
+ "nombre": "Nivel 3 - inicio",
+ "musica": "pueblo_paleta",
+ "zonas": [
+  {
+   "x": 5,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "acciones": [
+    {
+     "completar_nivel": 3
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "guia",
+   "nombre": "Guía",
+   "sprite": "npc_00",
+   "x": 5,
+   "y": 3,
+   "dir": "abajo",
+   "dialogo": [
+    "Este es el nivel 3: «Nivel 3 (por definir)».",
+    "Responsable: Luis Yepez.",
+    "Edita este mapa (datos/niveles/nivel_3/fuentes/n3_inicio.txt) o crea los tuyos.",
+    "Cuando el nivel esté listo, la salida de abajo lleva al siguiente."
+   ]
+  }
+ ]
+}

@@ -167,6 +167,17 @@ func _juego() -> void:
 	await esperar_libre()
 	ok(mundo.jugador.casilla == Vector2i(15, 6), "repisa: el jugador aterriza dos casillas mas abajo (%s)" % mundo.jugador.casilla)
 	ok(mundo.destino_salto(Vector2i(15, 6), "arriba") == Vector2i(-1, -1) and not mundo.puede_mover(Vector2i(15, 6), "arriba"), "repisa: desde abajo es un muro")
+	# niveles: cada uno carga y empalma con el siguiente
+	ok(Niveles.lista().size() >= 4, "hay al menos 4 niveles registrados")
+	for n in Niveles.lista():
+		var ini: Dictionary = n["inicio"]
+		ok(not Datos.cargar_mapa(String(ini["mapa"])).is_empty() and not Datos.cargar_mundo(String(ini["mapa"])).is_empty(), "nivel %d: mapa de inicio existe (%s)" % [n["numero"], ini["mapa"]])
+	await Niveles.ir(1, mundo)
+	ok(Juego.mapa == "n1_inicio", "ir al nivel 1 (%s)" % Juego.mapa)
+	mundo.jugador.poner(Vector2i(5, 7), "abajo")
+	mundo.jugador._intentar_paso("abajo")
+	await esperar_libre()
+	ok(Juego.mapa == "n2_inicio" and Juego.bandera("nivel_1_completo"), "completar el nivel 1 lleva al nivel 2 (%s)" % Juego.mapa)
 	await mundo.teletransportar({"mapa": "pueblo_paleta", "x": 24, "y": 1, "dir": "arriba"})
 	# conexión de borde
 	mundo.jugador.poner(Vector2i(24, 0), "arriba")

@@ -19,6 +19,8 @@ Juego 2D de rol visto desde arriba, con combate clásico por turnos. Proyecto de
 | Menú de pausa | Esc o C | Botón «Menú» |
 | Ayuda para desarrollo | F3 | Muestra casillas bloqueadas, hierba y coordenadas |
 
+**Equipo:** cada integrante tiene su nivel en `datos/niveles/nivel_N/`; las reglas de trabajo y de Git están en **`docs/EQUIPO.md`**.
+
 Para ampliar el juego (animaciones, interiores, ataques, interfaz) lee **`docs/ARQUITECTURA.md`**: tiene una receta para cada cosa.
 
 ## Qué incluye
@@ -45,6 +47,7 @@ datos/               Contenido del juego en JSON (se edita sin programar)
   especies.json  movimientos.json  objetos.json  entrenadores.json  tipos.json
   mapas/             Mapas convertidos desde el pack (generados, no editar a mano)
   mundo/             Qué hay en cada mapa: NPCs, carteles, objetos, hierba, zonas, conexiones, puertas
+  niveles/           Una carpeta por nivel (mapas, mundo, entrenadores) y niveles.json
   animaciones/       actores.json (personajes) y combate.json (ataques)
   fuentes/           Interiores dibujados con letras
   tilesets/          Fichas de los tilesets
@@ -58,7 +61,7 @@ scripts/
   ui/                Interfaz: diálogos, menús, mochila, equipo, tienda, opciones
 tools/               Scripts de Python que prepararon los recursos (no hacen falta para jugar)
 tests/               Pruebas automáticas y capturas de pantalla
-docs/                ARQUITECTURA.md, EVENTOS.md, MUNDO.md
+docs/                EQUIPO.md, ARQUITECTURA.md, EVENTOS.md, MUNDO.md
 ```
 
 ## Pruebas

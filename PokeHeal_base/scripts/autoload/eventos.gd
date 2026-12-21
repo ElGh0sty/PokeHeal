@@ -77,6 +77,11 @@ func _accion(a: Dictionary, ctx: Dictionary) -> void:
 	elif a.has("teletransportar") and mundo:
 		Interfaz.cerrar_dialogo()
 		await mundo.teletransportar(a["teletransportar"])
+	elif a.has("completar_nivel") and mundo:
+		await Niveles.completar(int(a["completar_nivel"]), mundo)
+	elif a.has("ir_nivel") and mundo:
+		Interfaz.cerrar_dialogo()
+		await Niveles.ir(int(a["ir_nivel"]), mundo)
 	elif a.has("retroceder") and mundo:
 		await mundo.retroceder_jugador()
 	elif a.has("perspectiva") and mundo:

@@ -9,6 +9,8 @@ var entrenadores: Dictionary = {}
 var combate_fondos: Dictionary = {}
 var sprites_pokemon: Dictionary = {}
 var tipos: Dictionary = {}
+var niveles: Dictionary = {}
+var _ruta_mapa: Dictionary = {}     # id de mapa -> carpeta del nivel que lo contiene
 var _cache_tex: Dictionary = {}
 
 func _ready() -> void:
@@ -16,6 +18,15 @@ func _ready() -> void:
 	movimientos = leer_json("res://datos/movimientos.json")
 	objetos = leer_json("res://datos/objetos.json")
 	entrenadores = leer_json("res://datos/entrenadores.json")
+	niveles = leer_json("res://datos/niveles.json")
+	for carpeta in DirAccess.get_directories_at("res://datos/niveles"):
+		var base := "res://datos/niveles/" + carpeta
+		for f in DirAccess.get_files_at(base + "/mundo"):
+			if f.ends_with(".json"): _ruta_mapa[f.get_basename()] = base
+		var ent := leer_json(base + "/entrenadores.json")
+		for k in ent:
+			if entrenadores.has(k): push_warning("Entrenador repetido: " + String(k))
+			entrenadores[k] = ent[k]
 	combate_fondos = leer_json("res://datos/combate_fondos.json")
 	sprites_pokemon = leer_json("res://datos/sprites_pokemon.json")
 	tipos = leer_json("res://datos/tipos.json")
@@ -35,8 +46,8 @@ func movimiento(id: String) -> Dictionary: return movimientos.get(id, {})
 func objeto(id: String) -> Dictionary: return objetos.get(id, {})
 func nombre_tipo(t: String) -> String: return tipos.get("nombres", {}).get(t, t)
 
-func cargar_mapa(id: String) -> Dictionary: return leer_json("res://datos/mapas/%s.json" % id)
-func cargar_mundo(id: String) -> Dictionary: return leer_json("res://datos/mundo/%s.json" % id)
+func cargar_mapa(id: String) -> Dictionary: return leer_json("%s/mapas/%s.json" % [_ruta_mapa.get(id, "res://datos"), id])
+func cargar_mundo(id: String) -> Dictionary: return leer_json("%s/mundo/%s.json" % [_ruta_mapa.get(id, "res://datos"), id])
 
 ## Textura de una tira de 2 fotogramas (frente/espalda) para un Pokémon.
 ## Medidas del sprite (generadas por tools/medir_sprites.py): {"pies": fila del último píxel, "cortado": bool}.

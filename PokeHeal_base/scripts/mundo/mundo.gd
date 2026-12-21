@@ -76,6 +76,20 @@ func _exit_tree() -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("depurar"): _depuracion.visible = not _depuracion.visible
+	if OS.is_debug_build() and e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F4 and Juego.libre() and not ocupado:
+		_saltar_a_nivel()
+
+## Solo para desarrollo (F4 en el editor): salta al inicio de cualquier nivel.
+func _saltar_a_nivel() -> void:
+	var items: Array = []
+	for n in Niveles.lista(): items.append("%d. %s (%s)" % [n["numero"], n["titulo"], n["responsable"]])
+	items.append("Demo: Pueblo Paleta")
+	var i: int = await Interfaz.menu("Saltar a...", items, true, "centro")
+	if i < 0: return
+	if i >= Niveles.lista().size():
+		await teletransportar({"mapa": "pueblo_paleta", "x": 24, "y": 12, "dir": "abajo"})
+	else:
+		await Niveles.ir(int(Niveles.lista()[i]["numero"]), self)
 
 # ---------------------------------------------------------------- Carga de mapas
 func iniciar(mapa: String, casilla: Vector2i, dir: String) -> void:

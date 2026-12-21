@@ -1,0 +1,33 @@
+{
+ "nombre": "Nivel 4 - inicio",
+ "musica": "pueblo_paleta",
+ "zonas": [
+  {
+   "x": 5,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "acciones": [
+    {
+     "completar_nivel": 4
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "guia",
+   "nombre": "Guía",
+   "sprite": "npc_00",
+   "x": 5,
+   "y": 3,
+   "dir": "abajo",
+   "dialogo": [
+    "Este es el nivel 4: «Nivel 4 (por definir)».",
+    "Responsable: Jordy Rivas.",
+    "Edita este mapa (datos/niveles/nivel_4/fuentes/n4_inicio.txt) o crea los tuyos.",
+    "Cuando el nivel esté listo, la salida de abajo lleva al siguiente."
+   ]
+  }
+ ]
+}

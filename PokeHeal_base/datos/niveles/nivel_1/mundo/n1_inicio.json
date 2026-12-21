@@ -1,0 +1,33 @@
+{
+ "nombre": "Nivel 1 - inicio",
+ "musica": "pueblo_paleta",
+ "zonas": [
+  {
+   "x": 5,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "acciones": [
+    {
+     "completar_nivel": 1
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "guia",
+   "nombre": "Guía",
+   "sprite": "npc_00",
+   "x": 5,
+   "y": 3,
+   "dir": "abajo",
+   "dialogo": [
+    "Este es el nivel 1: «Nivel 1 (por definir)».",
+    "Responsable: Angelo Espinoza.",
+    "Edita este mapa (datos/niveles/nivel_1/fuentes/n1_inicio.txt) o crea los tuyos.",
+    "Cuando el nivel esté listo, la salida de abajo lleva al siguiente."
+   ]
+  }
+ ]
+}

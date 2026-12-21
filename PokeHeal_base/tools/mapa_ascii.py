@@ -1,4 +1,5 @@
 """Convierte mapas dibujados en texto (datos/fuentes/*.txt) a datos/mapas/<id>.json.
+Busca en datos/fuentes y en datos/niveles/nivel_N/fuentes.
 Uso: python3 tools/mapa_ascii.py            (convierte todos)   o   python3 tools/mapa_ascii.py casa_jugador
 
 Formato de un archivo .txt:
@@ -51,9 +52,12 @@ def convertir(ruta):
             if c1[k] >= 0 and nombres[c1[k]] in ficha.get("mostradores", []): mostr.append([x, y])
     sal = {"id": ruta.stem, "w": w, "h": h, "capas": [c0, c1, [-1] * (w * h)], "altas": [[0] * (w * h), alt, [0] * (w * h)],
            "bloqueado": bloq, "bloqueo": [0] * (w * h), "repisa": [0] * (w * h), "tileset": claves["tileset"], "mostradores": mostr}
-    json.dump(sal, open(R / "datos/mapas" / (ruta.stem + ".json"), "w"), separators=(",", ":"))
+    # los mapas de un nivel (datos/niveles/nivel_N/fuentes) se generan en su carpeta hermana "mapas"
+    destino = ruta.parent.parent / "mapas" if ruta.parent.parent.name.startswith("nivel_") else R / "datos/mapas"
+    json.dump(sal, open(destino / (ruta.stem + ".json"), "w"), separators=(",", ":"))
     print(ruta.stem, w, h)
 
 if __name__ == "__main__":
-    for f in sorted((R / "datos/fuentes").glob("*.txt")):
+    fuentes = list((R / "datos/fuentes").glob("*.txt")) + list((R / "datos/niveles").glob("nivel_*/fuentes/*.txt"))
+    for f in sorted(fuentes):
         if len(sys.argv) < 2 or f.stem in sys.argv[1:]: convertir(f)
