@@ -1,0 +1,41 @@
+{
+ "nombre": "Casa de Don Ramiro",
+ "musica": "pueblo_paleta",
+ "puertas": [
+  {
+   "x": 4,
+   "y": 7,
+   "mapa": "pueblo_paleta",
+   "a": [
+    17,
+    8
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rosa",
+   "nombre": "Doña Rosa",
+   "sprite": "npc_14",
+   "x": 6,
+   "y": 4,
+   "dir": "abajo",
+   "dialogo": [
+    {
+     "si": {
+      "bandera": "rampa_puesta"
+     },
+     "entonces": [
+      "Ramiro entra y sale solo desde que pusiste la rampa.",
+      "Hace tiempo que no lo veía tan contento."
+     ],
+     "sino": [
+      "Mi esposo Ramiro ya no puede salir a pasear: el escalón de la entrada es muy alto.",
+      "Si ves una rampa por ahí, ¿nos avisas?"
+     ]
+    }
+   ]
+  }
+ ]
+}

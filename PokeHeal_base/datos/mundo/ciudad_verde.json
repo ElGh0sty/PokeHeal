@@ -1,0 +1,94 @@
+{
+ "nombre": "Ciudad Verde",
+ "musica": "ciudad_verde",
+ "conexiones": [
+  {
+   "lado": "sur",
+   "mapa": "ruta_1",
+   "desde": 22,
+   "hasta": 25,
+   "desplazamiento": 0
+  }
+ ],
+ "carteles": [
+  {
+   "x": 24,
+   "y": 33,
+   "texto": "CIUDAD VERDE — Una ciudad de paso para todos los caminos."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "guia",
+   "nombre": "Guía",
+   "sprite": "npc_25",
+   "x": 23,
+   "y": 32,
+   "dir": "abajo",
+   "vaga": true,
+   "radio": 2,
+   "dialogo": [
+    "Aquí termina la parte que hemos preparado de esta aventura.",
+    "Los caminos siguen al norte, pero todavía están por construirse."
+   ]
+  }
+ ],
+ "zonas": [
+  {
+   "x": 19,
+   "y": 4,
+   "w": 5,
+   "h": 1,
+   "acciones": [
+    "El camino al norte está cerrado por obras.",
+    "Todavía no podemos seguir por ahí.",
+    {
+     "retroceder": true
+    }
+   ]
+  }
+ ],
+ "puertas": [
+  {
+   "x": 26,
+   "y": 25,
+   "mapa": "centro_pokemon",
+   "a": [
+    5,
+    8
+   ],
+   "dir": "arriba"
+  },
+  {
+   "x": 35,
+   "y": 18,
+   "mapa": "tienda",
+   "a": [
+    4,
+    7
+   ],
+   "dir": "arriba"
+  },
+  {
+   "x": 26,
+   "y": 11,
+   "mapa": "casa_verde",
+   "a": [
+    4,
+    6
+   ],
+   "dir": "arriba"
+  },
+  {
+   "x": 26,
+   "y": 18,
+   "mapa": "casa_verde_b",
+   "a": [
+    4,
+    6
+   ],
+   "dir": "arriba"
+  }
+ ],
+ "fondo_combate": "ciudad"
+}

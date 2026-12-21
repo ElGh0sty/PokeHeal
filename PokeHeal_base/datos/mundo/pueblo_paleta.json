@@ -1,0 +1,262 @@
+{
+ "nombre": "Pueblo Paleta",
+ "musica": "pueblo_paleta",
+ "inicio": {
+  "x": 24,
+  "y": 12,
+  "dir": "abajo"
+ },
+ "conexiones": [
+  {
+   "lado": "norte",
+   "mapa": "ruta_1",
+   "desde": 24,
+   "hasta": 25,
+   "desplazamiento": 0
+  }
+ ],
+ "carteles": [
+  {
+   "x": 22,
+   "y": 8,
+   "texto": "PUEBLO PALETA — Un lugar tranquilo donde empiezan los viajes."
+  },
+  {
+   "x": 18,
+   "y": 9,
+   "texto": "Casa de Don Ramiro. Hay un escalón en la entrada."
+  },
+  {
+   "x": 26,
+   "y": 8,
+   "texto": "Casa de {jugador}."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "profesor",
+   "nombre": "Profesor",
+   "sprite": "npc_00",
+   "x": 24,
+   "y": 9,
+   "dir": "abajo",
+   "dialogo": [
+    {
+     "si": {
+      "no_bandera": "tiene_inicial"
+     },
+     "entonces": [
+      "¡{jugador}! Te estaba esperando.",
+      "Antes de salir de Pueblo Paleta necesitas un compañero de viaje.",
+      {
+       "elegir": [
+        {
+         "texto": "Bulbasaur (Planta)",
+         "acciones": [
+          {
+           "dar_pokemon": [
+            "001",
+            5
+           ]
+          },
+          {
+           "bandera": "tiene_inicial"
+          }
+         ]
+        },
+        {
+         "texto": "Charmander (Fuego)",
+         "acciones": [
+          {
+           "dar_pokemon": [
+            "004",
+            5
+           ]
+          },
+          {
+           "bandera": "tiene_inicial"
+          }
+         ]
+        },
+        {
+         "texto": "Squirtle (Agua)",
+         "acciones": [
+          {
+           "dar_pokemon": [
+            "007",
+            5
+           ]
+          },
+          {
+           "bandera": "tiene_inicial"
+          }
+         ]
+        }
+       ],
+       "pregunta": "Elige con calma. Puedes cambiar de idea hablando conmigo antes de aceptar."
+      },
+      "Cuídalo mucho. Ciudad Verde está al norte, pasando la Ruta 1.",
+      "Y si ves a alguien que necesite ayuda por el camino... no mires hacia otro lado.",
+      {
+       "curar": true,
+       "punto": true
+      },
+      {
+       "mision": "Llega a Ciudad Verde por la Ruta 1."
+      }
+     ],
+     "sino": [
+      "Sigue adelante, {jugador}. Aquí siempre tendrás un lugar donde descansar.",
+      {
+       "curar": true,
+       "punto": true
+      },
+      "Tus Pokémon están como nuevos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramiro",
+   "nombre": "Don Ramiro",
+   "sprite": "npc_20",
+   "x": 19,
+   "y": 9,
+   "dir": "arriba",
+   "no_girar": true,
+   "dialogo": [
+    {
+     "si": {
+      "bandera": "rampa_puesta"
+     },
+     "entonces": [
+      "¡Mira! Ya puedo entrar y salir de casa sin pedir ayuda.",
+      "Gracias, {jugador}. A veces lo único que hace falta es quitar la barrera."
+     ],
+     "sino": [
+      {
+       "si": {
+        "bandera": "ramiro_ayuda"
+       },
+       "entonces": [
+        {
+         "si": {
+          "objeto": "rampa"
+         },
+         "entonces": [
+          "¡Es esa rampa! Vamos a colocarla...",
+          {
+           "sonido": "objeto"
+          },
+          {
+           "quitar_objeto": [
+            "rampa",
+            1
+           ]
+          },
+          {
+           "bandera": "rampa_puesta"
+          },
+          {
+           "mision": "Llega a Ciudad Verde por la Ruta 1."
+          },
+          "Ahora el escalón ya no es un problema. ¡Gracias, de verdad!",
+          {
+           "dar_objeto": [
+            "superpocion",
+            2
+           ]
+          }
+         ],
+         "sino": [
+          "La rampa se me cayó en la Ruta 1, por el camino ancho de la izquierda.",
+          "Si la encuentras, tráela, por favor."
+         ]
+        }
+       ],
+       "sino": [
+        "Hola, {jugador}. Quería entrar a casa, pero hay un escalón y mi silla no puede subirlo.",
+        {
+         "elegir": [
+          {
+           "texto": "¿Cómo te puedo ayudar?",
+           "acciones": [
+            "Hace poco compré una rampa portátil. Se me cayó en la Ruta 1 y no he podido ir por ella.",
+            "Si me la traes, podré entrar solo.",
+            {
+             "bandera": "ramiro_ayuda"
+            },
+            {
+             "mision": "Busca la rampa de Don Ramiro en la Ruta 1."
+            }
+           ]
+          },
+          {
+           "texto": "Yo te cargo",
+           "acciones": [
+            "Te lo agradezco, pero prefiero entrar por mis propios medios.",
+            "Ayudar no es decidir por la otra persona: es preguntar qué necesita.",
+            "Lo que necesito es una rampa. Está en la Ruta 1."
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "zonas": [
+  {
+   "x": 24,
+   "y": 2,
+   "w": 2,
+   "h": 1,
+   "si": {
+    "no_bandera": "tiene_inicial"
+   },
+   "acciones": [
+    "¡Espera, {jugador}!",
+    "Un Pokémon salvaje podría atacarte si sales sin compañero.",
+    "Habla primero con el Profesor.",
+    {
+     "retroceder": true
+    }
+   ]
+  }
+ ],
+ "puertas": [
+  {
+   "x": 17,
+   "y": 7,
+   "mapa": "casa_ramiro",
+   "a": [
+    4,
+    6
+   ],
+   "dir": "arriba"
+  },
+  {
+   "x": 27,
+   "y": 7,
+   "mapa": "casa_jugador",
+   "a": [
+    5,
+    7
+   ],
+   "dir": "arriba"
+  },
+  {
+   "x": 28,
+   "y": 14,
+   "mapa": "laboratorio",
+   "a": [
+    7,
+    8
+   ],
+   "dir": "arriba"
+  }
+ ]
+}

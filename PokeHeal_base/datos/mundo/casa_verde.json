@@ -1,0 +1,30 @@
+{
+ "nombre": "Casa",
+ "musica": "ciudad_verde",
+ "puertas": [
+  {
+   "x": 4,
+   "y": 7,
+   "mapa": "ciudad_verde",
+   "a": [
+    26,
+    12
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "vecino_a",
+   "nombre": "Vecina",
+   "sprite": "npc_33",
+   "x": 6,
+   "y": 4,
+   "dir": "abajo",
+   "dialogo": [
+    "Mi hijo no oye bien, pero se hace entender de maravilla.",
+    "Casi nunca hace falta hablar fuerte: hace falta mirar a la cara."
+   ]
+  }
+ ]
+}

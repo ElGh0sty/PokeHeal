@@ -1,0 +1,121 @@
+{
+ "nombre": "Ruta 1",
+ "musica": "ruta_1",
+ "conexiones": [
+  {
+   "lado": "sur",
+   "mapa": "pueblo_paleta",
+   "desde": 24,
+   "hasta": 25,
+   "desplazamiento": 0
+  },
+  {
+   "lado": "norte",
+   "mapa": "ciudad_verde",
+   "desde": 22,
+   "hasta": 25,
+   "desplazamiento": 0
+  }
+ ],
+ "encuentros": {
+  "hierba": {
+   "tasa": 0.14,
+   "lista": [
+    {
+     "especie": "016",
+     "min": 2,
+     "max": 4,
+     "peso": 55
+    },
+    {
+     "especie": "019",
+     "min": 2,
+     "max": 4,
+     "peso": 45
+    }
+   ]
+  }
+ },
+ "carteles": [
+  {
+   "x": 23,
+   "y": 34,
+   "texto": "RUTA 1 — Pueblo Paleta al sur, Ciudad Verde al norte."
+  },
+  {
+   "x": 22,
+   "y": 5,
+   "texto": "Cuidado: la hierba alta esconde Pokémon salvajes."
+  }
+ ],
+ "objetos": [
+  {
+   "id": "rampa_ruta1",
+   "x": 15,
+   "y": 18,
+   "objeto": "rampa",
+   "cantidad": 1,
+   "acciones": [
+    {
+     "mision": "Devuelve la rampa a Don Ramiro, en Pueblo Paleta."
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mateo",
+   "nombre": "Joven Mateo",
+   "sprite": "npc_30",
+   "x": 28,
+   "y": 22,
+   "dir": "izquierda",
+   "entrenador": "mateo",
+   "vision": 5
+  },
+  {
+   "id": "ana",
+   "nombre": "Ana",
+   "sprite": "npc_41",
+   "x": 18,
+   "y": 12,
+   "dir": "derecha",
+   "entrenador": "rival_ana",
+   "vision": 5
+  },
+  {
+   "id": "viajero",
+   "nombre": "Viajero",
+   "sprite": "npc_52",
+   "x": 30,
+   "y": 30,
+   "dir": "abajo",
+   "vaga": true,
+   "radio": 1,
+   "dialogo": [
+    "Por este tramo cuesta ver a lo lejos, ¿verdad?",
+    "Así ve mucha gente todos los días: con la vista reducida. Avanza con calma."
+   ]
+  }
+ ],
+ "zonas": [
+  {
+   "x": 14,
+   "y": 28,
+   "w": 20,
+   "h": 4,
+   "perspectiva": "vision_reducida"
+  },
+  {
+   "x": 14,
+   "y": 28,
+   "w": 20,
+   "h": 4,
+   "una_vez": true,
+   "acciones": [
+    "...De pronto la vista se vuelve estrecha, como mirar por un tubo.",
+    "Así viven algunas personas con visión reducida. Ve despacio y fíjate bien."
+   ]
+  }
+ ]
+}

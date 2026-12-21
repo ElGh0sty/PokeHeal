@@ -1,0 +1,30 @@
+{
+ "nombre": "Laboratorio del Profesor",
+ "musica": "pueblo_paleta",
+ "puertas": [
+  {
+   "x": 7,
+   "y": 9,
+   "mapa": "pueblo_paleta",
+   "a": [
+    28,
+    15
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "ayudante",
+   "nombre": "Ayudante",
+   "sprite": "npc_07",
+   "x": 10,
+   "y": 5,
+   "dir": "izquierda",
+   "dialogo": [
+    "El Profesor estudia cómo cada Pokémon se adapta a su entorno.",
+    "A veces la adaptación importa más que la fuerza."
+   ]
+  }
+ ]
+}

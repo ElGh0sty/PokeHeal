@@ -1,0 +1,9 @@
+{
+ "_ayuda": "Cada fondo: imagen 960x540, bases (assets/bases/jugador_NN y rival_NN) y 'suelo' = y donde acaba el campo visible (el cuadro de texto tapa lo de abajo). Un mapa elige su fondo con \"fondo_combate\" en datos/mundo/<id>.json; un combate concreto con \"fondo\" en su configuracion.",
+ "por_defecto": "pasto",
+ "fondos": {
+  "pasto":    {"imagen": "res://assets/combate/fondo_pasto.png",    "base_jugador": "jugador_00", "base_rival": "rival_00"},
+  "ciudad":   {"imagen": "res://assets/combate/fondo_ciudad.png",   "base_jugador": "jugador_03", "base_rival": "rival_03"},
+  "interior": {"imagen": "res://assets/combate/fondo_interior.png", "base_jugador": "jugador_03", "base_rival": "rival_03"}
+ }
+}

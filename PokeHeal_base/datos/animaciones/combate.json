@@ -1,0 +1,40 @@
+{
+ "_ayuda": "Animaciones de ataque. Cada movimiento puede llevar \"animacion\": \"<id>\" en datos/movimientos.json. Si no la lleva, se usa la de su categoría (por_categoria). Ver scripts/combate/animador.gd para la lista de pasos.",
+ "por_categoria": {"fisico": "embestida", "especial": "proyectil_blanco", "estado": "estado"},
+ "animaciones": {
+  "embestida": {
+   "atacante": [{"mover": [36, 0], "t": 0.1}, {"sonido": "golpe"}, {"mover": [0, 0], "t": 0.12}]
+  },
+  "arañazo": {
+   "atacante": [{"mover": [18, 0], "t": 0.08}, {"mover": [0, 0], "t": 0.08}, {"mover": [18, 0], "t": 0.08}, {"mover": [0, 0], "t": 0.08}],
+   "defensor": [{"esperar": 0.1}, {"tinte": "ffffff", "t": 0.06}]
+  },
+  "ataque_ala": {
+   "atacante": [{"mover": [0, -20], "t": 0.1}, {"mover": [40, 10], "t": 0.1}, {"mover": [0, 0], "t": 0.12}]
+  },
+  "mordisco": {
+   "atacante": [{"mover": [30, 0], "t": 0.08}, {"escalar": 1.15, "t": 0.06}, {"escalar": 1.0, "t": 0.06}, {"mover": [0, 0], "t": 0.1}],
+   "defensor": [{"esperar": 0.12}, {"tinte": "6a1b9a", "t": 0.08}]
+  },
+  "proyectil_blanco": {"atacante": [{"proyectil": {"color": "f5f5f5", "tam": 16, "t": 0.3}}]},
+  "fuego": {"atacante": [{"proyectil": {"color": "ff8a2a", "tam": 20, "t": 0.32}}], "defensor": [{"esperar": 0.3}, {"tinte": "ff5a1a", "t": 0.08}]},
+  "agua": {"atacante": [{"proyectil": {"color": "4aa8ff", "tam": 18, "t": 0.3, "forma": "gota"}}], "defensor": [{"esperar": 0.3}, {"tinte": "4aa8ff", "t": 0.08}]},
+  "hoja": {"atacante": [{"proyectil": {"color": "4cc24c", "tam": 20, "t": 0.28, "forma": "hoja"}}], "defensor": [{"esperar": 0.28}, {"tinte": "4cc24c", "t": 0.08}]},
+  "rayo": {"atacante": [{"proyectil": {"color": "ffe93a", "tam": 14, "t": 0.18, "forma": "rayo"}}], "defensor": [{"esperar": 0.18}, {"tinte": "ffe93a", "t": 0.1}, {"tinte": "ffe93a", "t": 0.1}]},
+  "veneno": {"atacante": [{"proyectil": {"color": "a64ca6", "tam": 14, "t": 0.3, "forma": "gota"}}], "defensor": [{"esperar": 0.3}, {"tinte": "a64ca6", "t": 0.1}]},
+  "roca": {"atacante": [{"proyectil": {"color": "9c8b6e", "tam": 24, "t": 0.34}}], "defensor": [{"esperar": 0.34}, {"sacudir": true}]},
+  "estado": {
+   "atacante": [{"escalar": 1.12, "t": 0.12}, {"escalar": 1.0, "t": 0.12}]
+  },
+  "estado_baja": {
+   "atacante": [{"escalar": 1.1, "t": 0.1}, {"escalar": 1.0, "t": 0.1}],
+   "defensor": [{"esperar": 0.1}, {"tinte": "9aa0a6", "t": 0.15}]
+  },
+  "estado_sube": {
+   "atacante": [{"tinte": "ffd54a", "t": 0.15}, {"escalar": 1.08, "t": 0.1}, {"escalar": 1.0, "t": 0.1}]
+  },
+  "salpicadura": {
+   "atacante": [{"mover": [0, -30], "t": 0.15}, {"mover": [0, 0], "t": 0.15}, {"mover": [0, -30], "t": 0.15}, {"mover": [0, 0], "t": 0.15}]
+  }
+ }
+}

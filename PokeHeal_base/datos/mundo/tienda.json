@@ -1,0 +1,39 @@
+{
+ "nombre": "Tienda Pokémon",
+ "musica": "ciudad_verde",
+ "puertas": [
+  {
+   "x": 4,
+   "y": 8,
+   "mapa": "ciudad_verde",
+   "a": [
+    35,
+    19
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "tendero",
+   "nombre": "Dependiente",
+   "sprite": "npc_13",
+   "x": 3,
+   "y": 2,
+   "dir": "abajo",
+   "no_girar": true,
+   "dialogo": [
+    "¡Bienvenido a la tienda!",
+    {
+     "tienda": [
+      "pocion",
+      "superpocion",
+      "pokeball",
+      "superball"
+     ]
+    },
+    "¡Vuelve pronto!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+tileset: interior
+suelo: madera
+leyenda:
+W = pared
+Z = zocalo
+V = ventana
+P = cuadro
+C = cartel_pared
+M = mapa_pared
+n = negro
+d = felpudo
+r = suelo:alfombra
+R = suelo:alfombra_borde
+, = suelo:baldosa_clara
+; = suelo:baldosa_oscura
+b = obj:cama_cabecera
+B = obj:cama_pies
+t = obj:tele
+s = obj:estante
+p = obj:planta
+m = obj:mesa
+c = obj:silla
+o = obj:sofa
+q = obj:mostrador
+h = obj:maquina_curacion
+x = obj:pc
+v = obj:vitrina
+j = obj:caja
+l = obj:libros
+f = obj:nevera
+L = obj:mesa_larga_izq
+---
+WWWWWWWWW
+ZVZZPZZVZ
+.b.....sf
+.B.......
+..mc.p...
+...rrr...
+.........
+nnnndnnnn

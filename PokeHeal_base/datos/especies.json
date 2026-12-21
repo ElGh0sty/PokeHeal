@@ -1,0 +1,846 @@
+{
+ "001": {
+  "nombre": "Bulbasaur",
+  "tipos": [
+   "planta",
+   "veneno"
+  ],
+  "base": {
+   "hp": 45,
+   "atq": 49,
+   "def": 49,
+   "atqe": 65,
+   "defe": 65,
+   "vel": 45
+  },
+  "exp_base": 64,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    3,
+    "gruñido"
+   ],
+   [
+    7,
+    "absorber"
+   ],
+   [
+    10,
+    "latigo_cepa"
+   ]
+  ],
+  "evolucion": {
+   "nivel": 16,
+   "a": "002"
+  }
+ },
+ "002": {
+  "nombre": "Ivysaur",
+  "tipos": [
+   "planta",
+   "veneno"
+  ],
+  "base": {
+   "hp": 60,
+   "atq": 62,
+   "def": 63,
+   "atqe": 80,
+   "defe": 80,
+   "vel": 60
+  },
+  "exp_base": 141,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    7,
+    "absorber"
+   ],
+   [
+    10,
+    "latigo_cepa"
+   ]
+  ]
+ },
+ "004": {
+  "nombre": "Charmander",
+  "tipos": [
+   "fuego"
+  ],
+  "base": {
+   "hp": 39,
+   "atq": 52,
+   "def": 43,
+   "atqe": 60,
+   "defe": 50,
+   "vel": 65
+  },
+  "exp_base": 65,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "arañazo"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    7,
+    "ascuas"
+   ]
+  ],
+  "evolucion": {
+   "nivel": 16,
+   "a": "005"
+  }
+ },
+ "005": {
+  "nombre": "Charmeleon",
+  "tipos": [
+   "fuego"
+  ],
+  "base": {
+   "hp": 58,
+   "atq": 64,
+   "def": 58,
+   "atqe": 80,
+   "defe": 65,
+   "vel": 80
+  },
+  "exp_base": 142,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "arañazo"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    7,
+    "ascuas"
+   ]
+  ]
+ },
+ "007": {
+  "nombre": "Squirtle",
+  "tipos": [
+   "agua"
+  ],
+  "base": {
+   "hp": 44,
+   "atq": 48,
+   "def": 65,
+   "atqe": 50,
+   "defe": 64,
+   "vel": 43
+  },
+  "exp_base": 66,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    4,
+    "latigo"
+   ],
+   [
+    7,
+    "pistola_agua"
+   ],
+   [
+    13,
+    "mordisco"
+   ]
+  ],
+  "evolucion": {
+   "nivel": 16,
+   "a": "008"
+  }
+ },
+ "008": {
+  "nombre": "Wartortle",
+  "tipos": [
+   "agua"
+  ],
+  "base": {
+   "hp": 59,
+   "atq": 63,
+   "def": 80,
+   "atqe": 65,
+   "defe": 80,
+   "vel": 58
+  },
+  "exp_base": 143,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    4,
+    "latigo"
+   ],
+   [
+    7,
+    "pistola_agua"
+   ],
+   [
+    13,
+    "mordisco"
+   ]
+  ]
+ },
+ "010": {
+  "nombre": "Caterpie",
+  "tipos": [
+   "bicho"
+  ],
+  "base": {
+   "hp": 45,
+   "atq": 30,
+   "def": 35,
+   "atqe": 20,
+   "defe": 20,
+   "vel": 45
+  },
+  "exp_base": 53,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "latigo"
+   ]
+  ],
+  "evolucion": {
+   "nivel": 7,
+   "a": "011"
+  }
+ },
+ "011": {
+  "nombre": "Metapod",
+  "tipos": [
+   "bicho"
+  ],
+  "base": {
+   "hp": 50,
+   "atq": 20,
+   "def": 55,
+   "atqe": 25,
+   "defe": 25,
+   "vel": 30
+  },
+  "exp_base": 72,
+  "captura": 120,
+  "aprende": [
+   [
+    1,
+    "endurecer"
+   ]
+  ]
+ },
+ "013": {
+  "nombre": "Weedle",
+  "tipos": [
+   "bicho",
+   "veneno"
+  ],
+  "base": {
+   "hp": 40,
+   "atq": 35,
+   "def": 30,
+   "atqe": 20,
+   "defe": 20,
+   "vel": 50
+  },
+  "exp_base": 52,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "picadura_veneno"
+   ],
+   [
+    1,
+    "latigo"
+   ]
+  ]
+ },
+ "016": {
+  "nombre": "Pidgey",
+  "tipos": [
+   "normal",
+   "volador"
+  ],
+  "base": {
+   "hp": 40,
+   "atq": 45,
+   "def": 40,
+   "atqe": 35,
+   "defe": 35,
+   "vel": 56
+  },
+  "exp_base": 55,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    5,
+    "latigo"
+   ],
+   [
+    9,
+    "ataque_rapido"
+   ],
+   [
+    13,
+    "ataque_ala"
+   ]
+  ],
+  "evolucion": {
+   "nivel": 18,
+   "a": "017"
+  }
+ },
+ "017": {
+  "nombre": "Pidgeotto",
+  "tipos": [
+   "normal",
+   "volador"
+  ],
+  "base": {
+   "hp": 63,
+   "atq": 60,
+   "def": 55,
+   "atqe": 50,
+   "defe": 50,
+   "vel": 71
+  },
+  "exp_base": 113,
+  "captura": 120,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    5,
+    "latigo"
+   ],
+   [
+    9,
+    "ataque_rapido"
+   ],
+   [
+    13,
+    "ataque_ala"
+   ]
+  ]
+ },
+ "019": {
+  "nombre": "Rattata",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 30,
+   "atq": 56,
+   "def": 35,
+   "atqe": 25,
+   "defe": 35,
+   "vel": 72
+  },
+  "exp_base": 57,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "latigo"
+   ],
+   [
+    7,
+    "ataque_rapido"
+   ],
+   [
+    13,
+    "mordisco"
+   ]
+  ],
+  "evolucion": {
+   "nivel": 20,
+   "a": "020"
+  }
+ },
+ "020": {
+  "nombre": "Raticate",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 55,
+   "atq": 81,
+   "def": 60,
+   "atqe": 50,
+   "defe": 70,
+   "vel": 97
+  },
+  "exp_base": 116,
+  "captura": 127,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "latigo"
+   ],
+   [
+    7,
+    "ataque_rapido"
+   ],
+   [
+    13,
+    "mordisco"
+   ]
+  ]
+ },
+ "021": {
+  "nombre": "Spearow",
+  "tipos": [
+   "normal",
+   "volador"
+  ],
+  "base": {
+   "hp": 40,
+   "atq": 60,
+   "def": 30,
+   "atqe": 31,
+   "defe": 31,
+   "vel": 70
+  },
+  "exp_base": 58,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "picotazo"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    9,
+    "ataque_rapido"
+   ]
+  ]
+ },
+ "025": {
+  "nombre": "Pikachu",
+  "tipos": [
+   "electrico"
+  ],
+  "base": {
+   "hp": 35,
+   "atq": 55,
+   "def": 30,
+   "atqe": 50,
+   "defe": 40,
+   "vel": 90
+  },
+  "exp_base": 82,
+  "captura": 190,
+  "aprende": [
+   [
+    1,
+    "impactrueno"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    6,
+    "latigo"
+   ],
+   [
+    10,
+    "ataque_rapido"
+   ]
+  ]
+ },
+ "026": {
+  "nombre": "Raichu",
+  "tipos": [
+   "electrico"
+  ],
+  "base": {
+   "hp": 60,
+   "atq": 90,
+   "def": 55,
+   "atqe": 90,
+   "defe": 80,
+   "vel": 100
+  },
+  "exp_base": 122,
+  "captura": 75,
+  "aprende": [
+   [
+    1,
+    "impactrueno"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    6,
+    "latigo"
+   ],
+   [
+    10,
+    "ataque_rapido"
+   ]
+  ]
+ },
+ "041": {
+  "nombre": "Zubat",
+  "tipos": [
+   "veneno",
+   "volador"
+  ],
+  "base": {
+   "hp": 40,
+   "atq": 45,
+   "def": 35,
+   "atqe": 30,
+   "defe": 40,
+   "vel": 55
+  },
+  "exp_base": 54,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "absorber"
+   ],
+   [
+    8,
+    "mordisco"
+   ]
+  ]
+ },
+ "043": {
+  "nombre": "Oddish",
+  "tipos": [
+   "planta",
+   "veneno"
+  ],
+  "base": {
+   "hp": 45,
+   "atq": 50,
+   "def": 55,
+   "atqe": 75,
+   "defe": 65,
+   "vel": 30
+  },
+  "exp_base": 78,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "absorber"
+   ],
+   [
+    7,
+    "latigo"
+   ]
+  ]
+ },
+ "050": {
+  "nombre": "Diglett",
+  "tipos": [
+   "tierra"
+  ],
+  "base": {
+   "hp": 10,
+   "atq": 55,
+   "def": 25,
+   "atqe": 35,
+   "defe": 45,
+   "vel": 95
+  },
+  "exp_base": 53,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "arañazo"
+   ],
+   [
+    1,
+    "gruñido"
+   ]
+  ]
+ },
+ "074": {
+  "nombre": "Geodude",
+  "tipos": [
+   "roca",
+   "tierra"
+  ],
+  "base": {
+   "hp": 40,
+   "atq": 80,
+   "def": 100,
+   "atqe": 30,
+   "defe": 30,
+   "vel": 20
+  },
+  "exp_base": 73,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "endurecer"
+   ],
+   [
+    6,
+    "lanzarrocas"
+   ]
+  ]
+ },
+ "129": {
+  "nombre": "Magikarp",
+  "tipos": [
+   "agua"
+  ],
+  "base": {
+   "hp": 20,
+   "atq": 10,
+   "def": 55,
+   "atqe": 15,
+   "defe": 20,
+   "vel": 80
+  },
+  "exp_base": 40,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "salpicadura"
+   ]
+  ]
+ },
+ "133": {
+  "nombre": "Eevee",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 55,
+   "atq": 55,
+   "def": 50,
+   "atqe": 45,
+   "defe": 65,
+   "vel": 55
+  },
+  "exp_base": 92,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "latigo"
+   ],
+   [
+    8,
+    "ataque_rapido"
+   ]
+  ]
+ },
+ "152": {
+  "nombre": "Chikorita",
+  "tipos": [
+   "planta"
+  ],
+  "base": {
+   "hp": 45,
+   "atq": 49,
+   "def": 65,
+   "atqe": 49,
+   "defe": 65,
+   "vel": 45
+  },
+  "exp_base": 64,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    8,
+    "absorber"
+   ]
+  ]
+ },
+ "155": {
+  "nombre": "Cyndaquil",
+  "tipos": [
+   "fuego"
+  ],
+  "base": {
+   "hp": 39,
+   "atq": 52,
+   "def": 43,
+   "atqe": 60,
+   "defe": 50,
+   "vel": 65
+  },
+  "exp_base": 65,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    6,
+    "ascuas"
+   ]
+  ]
+ },
+ "158": {
+  "nombre": "Totodile",
+  "tipos": [
+   "agua"
+  ],
+  "base": {
+   "hp": 50,
+   "atq": 65,
+   "def": 64,
+   "atqe": 44,
+   "defe": 48,
+   "vel": 43
+  },
+  "exp_base": 66,
+  "captura": 45,
+  "aprende": [
+   [
+    1,
+    "arañazo"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    7,
+    "pistola_agua"
+   ]
+  ]
+ },
+ "161": {
+  "nombre": "Sentret",
+  "tipos": [
+   "normal"
+  ],
+  "base": {
+   "hp": 35,
+   "atq": 46,
+   "def": 34,
+   "atqe": 35,
+   "defe": 45,
+   "vel": 20
+  },
+  "exp_base": 57,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "arañazo"
+   ],
+   [
+    3,
+    "endurecer"
+   ]
+  ]
+ },
+ "163": {
+  "nombre": "Hoothoot",
+  "tipos": [
+   "normal",
+   "volador"
+  ],
+  "base": {
+   "hp": 60,
+   "atq": 30,
+   "def": 30,
+   "atqe": 36,
+   "defe": 56,
+   "vel": 50
+  },
+  "exp_base": 58,
+  "captura": 255,
+  "aprende": [
+   [
+    1,
+    "placaje"
+   ],
+   [
+    1,
+    "gruñido"
+   ],
+   [
+    6,
+    "picotazo"
+   ]
+  ]
+ }
+}

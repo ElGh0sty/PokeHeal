@@ -1,0 +1,15 @@
+CRÉDITOS DE RECURSOS (proyecto académico sin fines de lucro)
+
+Pokémon y sus personajes, nombres y diseños son propiedad de Nintendo, Game Freak y The Pokémon Company.
+Este proyecto es un trabajo universitario y no está afiliado a ellos.
+
+Sprites (hojas de Pokémon HeartGold/SoulSilver): The Spriters Resource, ripeados por Dazz, Dragoon, redblueyellow, GameMaster12/StayPuft y Sunday-Doneko.
+Mapas y tileset: "Remastered Kanto Johto Map Pack" (RPG Maker XP). PENDIENTE: confirmar el nombre de su autor o autora y la licencia en la página de descarga original y completarlo aquí.
+Música: pistas incluidas en la carpeta de recursos del equipo (PENDIENTE: confirmar el origen de cada una).
+Efectos de sonido: generados por código para este proyecto (assets/audio/efectos).
+Logo y marca "Echoes of the Future": creados por el equipo.
+
+Equipo: Angelo Espinoza, Yerai Chalacan, Luis Yepez, Jordy Rivas.
+Universidad Técnica Estatal de Quevedo (UTEQ), Ingeniería de Software, Interacción Hombre-Máquina.
+
+Fondos de combate (assets/combate/): arte propio del equipo, generado con tools/generar_fondos.py. Reemplazables.

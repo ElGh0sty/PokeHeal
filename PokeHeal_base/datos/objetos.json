@@ -1,0 +1,49 @@
+{
+ "pocion": {
+  "nombre": "Poción",
+  "descripcion": "Restaura 20 PS de un Pokémon.",
+  "tipo": "curacion",
+  "cura": 20,
+  "precio": 300
+ },
+ "superpocion": {
+  "nombre": "Superpoción",
+  "descripcion": "Restaura 50 PS de un Pokémon.",
+  "tipo": "curacion",
+  "cura": 50,
+  "precio": 700
+ },
+ "hiperpocion": {
+  "nombre": "Hiperpoción",
+  "descripcion": "Restaura 200 PS de un Pokémon.",
+  "tipo": "curacion",
+  "cura": 200,
+  "precio": 1200
+ },
+ "pokeball": {
+  "nombre": "Poké Ball",
+  "descripcion": "Sirve para capturar Pokémon salvajes.",
+  "tipo": "captura",
+  "ratio": 1.0,
+  "precio": 200
+ },
+ "superball": {
+  "nombre": "Super Ball",
+  "descripcion": "Más eficaz que una Poké Ball.",
+  "tipo": "captura",
+  "ratio": 1.5,
+  "precio": 600
+ },
+ "ultraball": {
+  "nombre": "Ultra Ball",
+  "descripcion": "Muy eficaz para capturar Pokémon.",
+  "tipo": "captura",
+  "ratio": 2.0,
+  "precio": 1200
+ },
+ "rampa": {
+  "nombre": "Rampa portátil",
+  "descripcion": "Una rampa plegable. Ayuda a salvar escalones.",
+  "tipo": "clave"
+ }
+}

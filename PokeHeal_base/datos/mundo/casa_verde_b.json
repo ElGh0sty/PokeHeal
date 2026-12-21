@@ -1,0 +1,30 @@
+{
+ "nombre": "Casa",
+ "musica": "ciudad_verde",
+ "puertas": [
+  {
+   "x": 4,
+   "y": 7,
+   "mapa": "ciudad_verde",
+   "a": [
+    26,
+    19
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "vecino_b",
+   "nombre": "Vecino",
+   "sprite": "npc_44",
+   "x": 6,
+   "y": 4,
+   "dir": "abajo",
+   "dialogo": [
+    "Aquí vivimos tres generaciones.",
+    "Mi abuela dice que una ciudad es buena si todos caben en ella."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+; Archivo de configuracion de Godot 4.4 - PokéHeal: Echoes of the Future
+config_version=5
+
+[application]
+
+config/name="PokéHeal - Echoes of the Future"
+run/main_scene="res://escenas/principal.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://assets/marca/orbe.png"
+
+[autoload]
+
+Accesibilidad="*res://scripts/autoload/accesibilidad.gd"
+Datos="*res://scripts/autoload/datos.gd"
+Audio="*res://scripts/autoload/audio.gd"
+Juego="*res://scripts/autoload/juego.gd"
+Eventos="*res://scripts/autoload/eventos.gd"
+Guardado="*res://scripts/autoload/guardado.gd"
+Interfaz="*res://scripts/ui/interfaz.gd"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0

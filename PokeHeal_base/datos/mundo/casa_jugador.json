@@ -1,0 +1,35 @@
+{
+ "nombre": "Tu casa",
+ "musica": "pueblo_paleta",
+ "puertas": [
+  {
+   "x": 5,
+   "y": 8,
+   "mapa": "pueblo_paleta",
+   "a": [
+    27,
+    8
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mama",
+   "nombre": "Mamá",
+   "sprite": "npc_11",
+   "x": 6,
+   "y": 4,
+   "dir": "abajo",
+   "dialogo": [
+    "¡Qué rápido creces, {jugador}!",
+    "Descansa un poco antes de seguir.",
+    {
+     "curar": true,
+     "punto": true
+    },
+    "¡Listo! Tus Pokémon se han recuperado."
+   ]
+  }
+ ]
+}

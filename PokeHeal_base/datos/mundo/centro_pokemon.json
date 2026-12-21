@@ -1,0 +1,47 @@
+{
+ "nombre": "Centro Pokémon",
+ "musica": "ciudad_verde",
+ "puertas": [
+  {
+   "x": 5,
+   "y": 9,
+   "mapa": "ciudad_verde",
+   "a": [
+    26,
+    26
+   ],
+   "dir": "abajo"
+  },
+  {
+   "x": 6,
+   "y": 9,
+   "mapa": "ciudad_verde",
+   "a": [
+    26,
+    26
+   ],
+   "dir": "abajo"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "enfermera",
+   "nombre": "Enfermera",
+   "sprite": "npc_68",
+   "x": 5,
+   "y": 2,
+   "dir": "abajo",
+   "no_girar": true,
+   "dialogo": [
+    "Bienvenido al Centro Pokémon.",
+    "Dame a tus Pokémon un momento...",
+    {
+     "curar": true,
+     "punto": true
+    },
+    "¡Listo! Tus Pokémon están en plena forma.",
+    "Aquí todas las personas son bienvenidas."
+   ]
+  }
+ ]
+}

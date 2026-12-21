@@ -1,0 +1,73 @@
+{
+ "_ayuda": "Define cómo se animan los personajes del mapa. Una HOJA es un PNG con una fila por dirección (en el orden de `direcciones`) y un fotograma por columna. Para añadir una animación nueva (por ejemplo 'espera' o 'saludar'): crea el PNG con el mismo formato, ponlo en assets/ y añade una entrada en `animaciones` del perfil o del actor. No hace falta tocar código.",
+ "perfiles": {
+  "estandar_3x4": {
+   "celda": [
+    32,
+    32
+   ],
+   "direcciones": [
+    "abajo",
+    "izquierda",
+    "arriba",
+    "derecha"
+   ],
+   "animaciones": {
+    "parado": {
+     "frames": [
+      1
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "caminar": {
+     "frames": [
+      0,
+      1,
+      2,
+      1
+     ],
+     "fps": 8,
+     "bucle": true
+    },
+    "correr": {
+     "frames": [
+      0,
+      1,
+      2,
+      1
+     ],
+     "fps": 12,
+     "bucle": true
+    }
+   }
+  }
+ },
+ "actores": {
+  "ethan": {
+   "hoja": "res://assets/jugador/ethan.png",
+   "perfil": "estandar_3x4",
+   "animaciones": {
+    "_espera_ejemplo": {
+     "_como_activarla": "Renombra esta clave a 'espera', crea el PNG (mismo formato que la hoja principal: una fila por direccion, un fotograma por columna), ponlo en 'hoja' y ajusta 'frames' y 'tras'.",
+     "hoja": "res://assets/jugador/ethan_espera.png",
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 2,
+     "bucle": true,
+     "tras": 6.0
+    }
+   }
+  },
+  "lyra": {
+   "hoja": "res://assets/jugador/lyra.png",
+   "perfil": "estandar_3x4"
+  }
+ },
+ "por_defecto": {
+  "hoja": "res://assets/npcs/{id}.png",
+  "perfil": "estandar_3x4"
+ }
+}

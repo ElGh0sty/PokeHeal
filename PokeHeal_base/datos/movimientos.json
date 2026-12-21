@@ -1,0 +1,155 @@
+{
+ "placaje": {
+  "nombre": "Placaje",
+  "tipo": "normal",
+  "poder": 35,
+  "precision": 95,
+  "pp": 35
+ },
+ "gruñido": {
+  "nombre": "Gruñido",
+  "tipo": "normal",
+  "poder": 0,
+  "precision": 100,
+  "pp": 40,
+  "efecto": {
+   "estadistica": "atq",
+   "cambio": -1,
+   "objetivo": "rival"
+  },
+  "animacion": "estado_baja"
+ },
+ "latigo": {
+  "nombre": "Látigo",
+  "tipo": "normal",
+  "poder": 0,
+  "precision": 100,
+  "pp": 30,
+  "efecto": {
+   "estadistica": "def",
+   "cambio": -1,
+   "objetivo": "rival"
+  },
+  "animacion": "estado_baja"
+ },
+ "arañazo": {
+  "nombre": "Arañazo",
+  "tipo": "normal",
+  "poder": 40,
+  "precision": 100,
+  "pp": 35,
+  "animacion": "arañazo"
+ },
+ "ataque_rapido": {
+  "nombre": "Ataque Rápido",
+  "tipo": "normal",
+  "poder": 40,
+  "precision": 100,
+  "pp": 30,
+  "prioridad": 1,
+  "animacion": "embestida"
+ },
+ "endurecer": {
+  "nombre": "Endurecer",
+  "tipo": "normal",
+  "poder": 0,
+  "precision": 100,
+  "pp": 30,
+  "efecto": {
+   "estadistica": "def",
+   "cambio": 1,
+   "objetivo": "propio"
+  },
+  "animacion": "estado_sube"
+ },
+ "salpicadura": {
+  "nombre": "Salpicadura",
+  "tipo": "normal",
+  "poder": 0,
+  "precision": 100,
+  "pp": 40,
+  "mensaje": "¡Pero no pasó nada!",
+  "animacion": "salpicadura"
+ },
+ "latigo_cepa": {
+  "nombre": "Látigo Cepa",
+  "tipo": "planta",
+  "poder": 35,
+  "precision": 100,
+  "pp": 10,
+  "animacion": "hoja"
+ },
+ "absorber": {
+  "nombre": "Absorber",
+  "tipo": "planta",
+  "poder": 20,
+  "precision": 100,
+  "pp": 25,
+  "drena": 0.5,
+  "animacion": "hoja"
+ },
+ "ascuas": {
+  "nombre": "Ascuas",
+  "tipo": "fuego",
+  "poder": 40,
+  "precision": 100,
+  "pp": 25,
+  "animacion": "fuego"
+ },
+ "pistola_agua": {
+  "nombre": "Pistola Agua",
+  "tipo": "agua",
+  "poder": 40,
+  "precision": 100,
+  "pp": 25,
+  "animacion": "agua"
+ },
+ "impactrueno": {
+  "nombre": "Impactrueno",
+  "tipo": "electrico",
+  "poder": 40,
+  "precision": 100,
+  "pp": 30,
+  "animacion": "rayo"
+ },
+ "picotazo": {
+  "nombre": "Picotazo",
+  "tipo": "volador",
+  "poder": 35,
+  "precision": 100,
+  "pp": 35,
+  "animacion": "embestida"
+ },
+ "ataque_ala": {
+  "nombre": "Ataque Ala",
+  "tipo": "volador",
+  "poder": 60,
+  "precision": 100,
+  "pp": 35,
+  "animacion": "ataque_ala"
+ },
+ "mordisco": {
+  "nombre": "Mordisco",
+  "tipo": "siniestro",
+  "poder": 60,
+  "precision": 100,
+  "pp": 25,
+  "animacion": "mordisco"
+ },
+ "picadura_veneno": {
+  "nombre": "Picotazo Venenoso",
+  "tipo": "veneno",
+  "poder": 15,
+  "precision": 100,
+  "pp": 35,
+  "animacion": "veneno"
+ },
+ "lanzarrocas": {
+  "nombre": "Lanzarrocas",
+  "tipo": "roca",
+  "poder": 50,
+  "precision": 90,
+  "pp": 15,
+  "animacion": "roca"
+ }
+}

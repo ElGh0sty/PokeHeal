@@ -1,0 +1,54 @@
+{
+ "mateo": {
+  "nombre": "Joven Mateo",
+  "sprite": "frente_005",
+  "equipo": [
+   {
+    "especie": "019",
+    "nivel": 3
+   },
+   {
+    "especie": "016",
+    "nivel": 3
+   }
+  ],
+  "dinero": 120,
+  "antes": [
+   "¡Oye! ¡Tus Pokémon y los míos deben conocerse!"
+  ],
+  "despues": [
+   "¡Qué buen combate! Entrenas muy bien."
+  ],
+  "ya_derrotado": [
+   "Seguiré entrenando. La próxima vez ganaré."
+  ]
+ },
+ "rival_ana": {
+  "nombre": "Ana",
+  "sprite": "frente_006",
+  "equipo": [
+   {
+    "especie": "010",
+    "nivel": 4
+   },
+   {
+    "especie": "013",
+    "nivel": 4
+   },
+   {
+    "especie": "043",
+    "nivel": 5
+   }
+  ],
+  "dinero": 200,
+  "antes": [
+   "¡Me gusta mucho esta ruta! ¿Quieres combatir?"
+  ],
+  "despues": [
+   "¡Me ganaste! Qué bien."
+  ],
+  "ya_derrotado": [
+   "Gracias por el combate."
+  ]
+ }
+}
