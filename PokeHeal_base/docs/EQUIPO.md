@@ -13,6 +13,9 @@ La lista y el orden están en `datos/niveles.json` (título y punto de entrada d
 
 **Regla de oro:** cada quien edita solo su carpeta de nivel. Así Git casi nunca da conflictos.
 
+## Empiecen desde la plantilla (no desde cero)
+Cada nivel ya trae dos mapas que funcionan: un inicio y una sala de ejemplo con un NPC con elección, un entrenador, un objeto, un cartel, una zona de un solo uso y la salida del nivel. Lean el `README.md` de su carpeta, prueben con **F4** y vayan cambiando esos archivos.
+
 ## Qué hay en la carpeta de cada nivel
 - `fuentes/` mapas de interiores dibujados con letras. Se convierten con `python3 tools/mapa_ascii.py`.
 - `mundo/` NPCs, puertas, zonas y eventos de cada mapa.
@@ -60,5 +63,5 @@ Antes de pedir el merge:
 ## Crear un nivel nuevo
 ```
 python3 tools/crear_nivel.py 5 "Nombre Apellido" "Título del nivel"
-python3 tools/mapa_ascii.py n5_inicio
+python3 tools/mapa_ascii.py n5_inicio n5_sala
 ```

@@ -7,6 +7,7 @@ var movimientos: Dictionary = {}
 var objetos: Dictionary = {}
 var entrenadores: Dictionary = {}
 var combate_fondos: Dictionary = {}
+var combate_ui: Dictionary = {}
 var sprites_pokemon: Dictionary = {}
 var tipos: Dictionary = {}
 var niveles: Dictionary = {}
@@ -28,6 +29,7 @@ func _ready() -> void:
 			if entrenadores.has(k): push_warning("Entrenador repetido: " + String(k))
 			entrenadores[k] = ent[k]
 	combate_fondos = leer_json("res://datos/combate_fondos.json")
+	combate_ui = leer_json("res://datos/combate_ui.json")
 	sprites_pokemon = leer_json("res://datos/sprites_pokemon.json")
 	tipos = leer_json("res://datos/tipos.json")
 

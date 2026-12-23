@@ -1,0 +1,15 @@
+{
+ "_ayuda": "Colocación de los textos y barras sobre los paneles del pack (assets/ui/panel_*.png). Todas las cifras [x, y, ancho, alto] están en píxeles del PNG original; 'escala' los agranda. Para usar otro panel, cambia 'imagen' y estas cifras.",
+ "escala": 3,
+ "jugador": {
+  "imagen": "res://assets/ui/panel_jugador.png", "borde_derecho": 128,
+  "nombre": [22, 6, 72, 15], "nivel": [106, 11, 24, 10],
+  "barra": [73, 27, 48, 3], "exp": [25, 44, 96, 2],
+  "ps_actual": [56, 33, 31, 8], "ps_max": [94, 33, 31, 8]
+ },
+ "rival": {
+  "imagen": "res://assets/ui/panel_rival.png", "borde_izquierdo": 2,
+  "nombre": [8, 6, 66, 15], "nivel": [86, 11, 24, 10],
+  "barra": [52, 26, 48, 3]
+ }
+}

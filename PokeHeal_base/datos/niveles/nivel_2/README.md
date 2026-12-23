@@ -1,12 +1,25 @@
 # Nivel 2: Nivel 2 (por definir)
 Responsable: Yerai Chalacan
 
-Todo lo de este nivel va en esta carpeta y en `assets/niveles/nivel_2/`.
+Todo lo de este nivel va en esta carpeta y en `assets/niveles/nivel_2/`. **No crees archivos en blanco: parte de esta plantilla.**
 
-- `fuentes/` mapas dibujados con letras (interiores). Conviértelos con `python3 tools/mapa_ascii.py`.
-- `mundo/` NPCs, puertas, zonas y eventos de cada mapa (ver docs/MUNDO.md y docs/EVENTOS.md).
-- `mapas/` lo genera la herramienta; no se edita a mano.
-- `entrenadores.json` los entrenadores del nivel. Usa ids con prefijo `n2_` para no chocar con otros niveles.
-- Los ids de mapa llevan el prefijo `n2_`.
-- Punto de entrada: mapa `n2_inicio` (ver datos/niveles.json). El último mapa debe llamar a la acción `{"completar_nivel": 2}`.
-- Para probarlo: ejecuta el juego desde el editor y pulsa **F4** para saltar a tu nivel.
+## Qué trae la plantilla (ya funciona)
+- `n2_inicio` (mapa de arranque): un guía y una puerta hacia la sala.
+- `n2_sala` (sala de ejemplo) con todo lo básico:
+  - **NPC con elección** (el Maestro): `si`, `elegir`, `dar_objeto`, `bandera`, `mision`.
+  - **Entrenador** con visión (id `n2_rival`) y su ficha en `entrenadores.json`.
+  - **Objeto en el suelo**, **cartel** y una **zona de un solo uso**.
+  - **Salida del nivel**: la baldosa oscura llama a `{"completar_nivel": 2}` si derrotaste al entrenador.
+- Prueba todo: ejecuta el juego desde Godot y pulsa **F4** para saltar a tu nivel.
+
+## Cómo hacer tu nivel a partir de esto
+1. Cambia el título en `datos/niveles.json`.
+2. Edita el dibujo del mapa en `fuentes/*.txt` (cada letra es un tile; la leyenda está arriba del archivo) y conviértelo con `python3 tools/mapa_ascii.py`.
+3. Edita `mundo/*.json`: NPCs, carteles, objetos, zonas y puertas (referencia en `docs/MUNDO.md` y `docs/EVENTOS.md`).
+4. Para más mapas: copia un `.txt` y un `.json` con otro id (siempre con prefijo `n2_`) y enlázalos con `puertas`.
+5. Si usas imágenes propias, ponlas en `assets/niveles/nivel_2/`.
+6. El último mapa debe terminar con `{"completar_nivel": 2}`.
+
+## Carpetas
+- `fuentes/` dibujos de mapas con letras. `mundo/` eventos. `mapas/` lo genera la herramienta (no se edita).
+- `entrenadores.json`: entrenadores del nivel (ids con prefijo `n2_`).

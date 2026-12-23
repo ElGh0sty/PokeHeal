@@ -52,7 +52,9 @@ Si consiguen un tileset de interiores mejor, reemplacen `assets/mapas/interior.p
 ### Fondos de combate, bases y paneles
 - Los fondos están en `datos/combate_fondos.json` (imagen 960x540 + bases). Un mapa elige el suyo con `"fondo_combate": "ciudad"` en `datos/mundo/<id>.json`; sin esa clave, los exteriores usan `pasto` y los interiores `interior`. Para arte propio: reemplaza los PNG de `assets/combate/` (o añade una entrada nueva en el JSON). `tools/generar_fondos.py` redibuja los de ejemplo.
 - Cada Pokémon se apoya solo sobre su base con las medidas de `datos/sprites_pokemon.json`. Tras añadir o cambiar sprites ejecuta `python3 tools/medir_sprites.py`. El test avisa si una especie no tiene medidas.
-- Los paneles de PS son `scripts/combate/panel_combate.gd` y las Poké Balls del equipo `indicador_equipo.gd`; se maquetan con contenedores, así que se pueden restilizar sin recolocar nada.
+- Los paneles de PS usan el arte del pack (`assets/ui/panel_*.png`, con las barras vaciadas por `tools/ajustar_paneles.py`). `datos/combate_ui.json` dice dónde va cada cosa (nombre, nivel, barras, PS) en píxeles del PNG: para otro panel solo se cambia la imagen y esas cifras. El código está en `scripts/combate/panel_combate.gd`. Las Poké Balls del equipo son `indicador_equipo.gd`.
+- Los sprites de espalda vienen cortados por abajo a propósito: por eso el combate dibuja una franja inferior (`SUELO_Y` en `combate.gd`) que tapa el corte. Si cambias la altura de esa franja, cambia esa constante.
+- El menú de acciones y de movimientos es una cuadrícula de 2 columnas (`Interfaz.menu(..., columnas)`).
 
 ### Efectos del mundo (hierba, polvo, agua)
 `scripts/mundo/efectos.gd` genera efectos cortos que se borran solos (`Efectos.hojas(padre, posicion)`); `hierba_pies.gd` dibuja la hierba que tapa los pies. Para un efecto nuevo (polvo al correr, salpicaduras) copia `hojas` y cambia colores y forma, y llámalo desde `jugador.gd` donde termina el paso.

@@ -1,0 +1,137 @@
+{
+ "nombre": "Nivel 4 - sala de ejemplo",
+ "musica": "pueblo_paleta",
+ "puertas": [
+  {
+   "x": 6,
+   "y": 9,
+   "mapa": "n4_inicio",
+   "a": [
+    5,
+    7
+   ],
+   "dir": "arriba"
+  }
+ ],
+ "carteles": [
+  {
+   "x": 5,
+   "y": 1,
+   "texto": "EJEMPLO DE CARTEL. Se edita en datos/niveles/nivel_4/mundo/n4_sala.json"
+  }
+ ],
+ "objetos": [
+  {
+   "id": "n4_pocion",
+   "x": 2,
+   "y": 8,
+   "objeto": "pocion",
+   "cantidad": 1,
+   "acciones": [
+    "(Ejemplo de objeto en el suelo: aquí puedes añadir un mensaje.)"
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "n4_maestro",
+   "nombre": "Maestro",
+   "sprite": "npc_01",
+   "x": 7,
+   "y": 3,
+   "dir": "abajo",
+   "dialogo": [
+    {
+     "si": {
+      "bandera": "n4_maestro_hablo"
+     },
+     "entonces": [
+      "Ya sabes lo básico. Derrota al entrenador y sal por la baldosa oscura."
+     ],
+     "sino": [
+      "Hola, {jugador}. Soy un NPC de ejemplo con una elección.",
+      {
+       "pregunta": "¿Quieres que te dé una poción para el combate?",
+       "elegir": [
+        {
+         "texto": "Sí, gracias",
+         "acciones": [
+          {
+           "dar_objeto": [
+            "pocion",
+            1
+           ]
+          },
+          {
+           "sonido": "objeto"
+          },
+          "Aquí tienes."
+         ]
+        },
+        {
+         "texto": "No hace falta",
+         "acciones": [
+          "Como prefieras."
+         ]
+        }
+       ]
+      },
+      {
+       "bandera": "n4_maestro_hablo"
+      },
+      {
+       "mision": "Derrota al entrenador y sal por la baldosa oscura."
+      },
+      "Una conversación es una lista de acciones: ver docs/EVENTOS.md."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4_rival",
+   "nombre": "Entrenador",
+   "sprite": "npc_30",
+   "x": 9,
+   "y": 6,
+   "dir": "izquierda",
+   "entrenador": "n4_ejemplo",
+   "vision": 4
+  }
+ ],
+ "zonas": [
+  {
+   "x": 6,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "una_vez": true,
+   "acciones": [
+    "(Zona de ejemplo: este mensaje sale una sola vez al pisar esta casilla.)"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "acciones": [
+    {
+     "si": {
+      "bandera": "derrotado_n4_rival"
+     },
+     "entonces": [
+      {
+       "completar_nivel": 4
+      }
+     ],
+     "sino": [
+      "La salida está cerrada: derrota al entrenador primero.",
+      {
+       "retroceder": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

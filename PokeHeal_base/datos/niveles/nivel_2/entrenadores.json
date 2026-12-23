@@ -1,1 +1,22 @@
-{}
+{
+ "n2_ejemplo": {
+  "nombre": "Entrenador de ejemplo",
+  "sprite": "frente_005",
+  "equipo": [
+   {
+    "especie": "019",
+    "nivel": 3
+   }
+  ],
+  "dinero": 50,
+  "antes": [
+   "¡Combatamos! (Texto que dice antes de la batalla.)"
+  ],
+  "despues": [
+   "Buen combate. (Texto que dice al perder.)"
+  ],
+  "ya_derrotado": [
+   "Ya me ganaste. (Texto cuando vuelves a hablarle.)"
+  ]
+ }
+}

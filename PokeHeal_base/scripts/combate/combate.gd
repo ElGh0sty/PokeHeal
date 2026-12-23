@@ -38,10 +38,10 @@ var _t_anim := 0.0
 var _fondo: Dictionary = {}
 
 # Colocación (ver datos/combate_fondos.json para cambiar fondo y bases)
-const SUELO_Y := 372.0                       # el campo acaba aquí; el jugador queda recortado en este borde
+const SUELO_Y := 398.0                       # el campo acaba aquí (arriba de la franja inferior); el jugador queda recortado en este borde
 const BASE_J_POS := Vector2(20, SUELO_Y - 68) # base del jugador: su borde inferior toca el suelo
 const BASE_J_ESC := Vector2(1.4, 1.9)
-const BASE_R_POS := Vector2(575, 150)
+const BASE_R_POS := Vector2(575, 105)
 const BASE_R_ESC := 2.2
 const ESC_JUGADOR := 2.7
 const ESC_RIVAL := 2.2
@@ -86,11 +86,19 @@ func _ready() -> void:
 	_colocar(_spr_ent_jugador, false, 80, true)
 	_p_rival = PanelCombate.new(false)
 	_p_jugador = PanelCombate.new(true)
-	_p_rival.position = Vector2(28, 28)
-	_p_jugador.position = Vector2(326, 258)
+	# franja inferior: tapa el corte de los sprites de espalda y sirve de suelo al cuadro de texto
+	var franja := ColorRect.new(); franja.color = Color("1c2744")
+	franja.position = Vector2(0, SUELO_Y); franja.size = Vector2(960, 540 - SUELO_Y)
+	_raiz.add_child(franja)
+	var filo := ColorRect.new(); filo.color = Color("3b4a6b"); filo.position = Vector2(0, SUELO_Y); filo.size = Vector2(960, 4)
+	_raiz.add_child(filo)
 	_raiz.add_child(_p_rival); _raiz.add_child(_p_jugador)
-	_bolas_rival.position = Vector2(28 + 4, 28 + 112)
-	_bolas_jugador.alineado_derecha = false
+	_p_rival.pegar_a_pantalla(24)
+	_p_jugador.pegar_a_pantalla(SUELO_Y - 150.0 + 3.0)
+	_bolas_rival.position = Vector2(30, 24 + 122)
+	_bolas_jugador.alineado_derecha = true
+	_bolas_jugador.size = Vector2(220, 24)
+	_bolas_jugador.position = Vector2(960 - 220 - 24, SUELO_Y - 150.0 - 20.0)
 	_raiz.add_child(_bolas_rival); _raiz.add_child(_bolas_jugador)
 	_p_rival.hide(); _p_jugador.hide(); _bolas_rival.hide(); _bolas_jugador.hide()
 
@@ -129,7 +137,6 @@ func _actualizar_bolas() -> void:
 	var ej: Array = []
 	for q in Juego.equipo: ej.append(2 if q.debilitado() else 1)
 	_bolas_rival.poner(er); _bolas_jugador.poner(ej)
-	_bolas_jugador.position = Vector2(_p_jugador.position.x + 4, _p_jugador.position.y - 28)
 
 ## Anima la barra de PS desde el valor anterior hasta el actual.
 func _animar_hp(c: Criatura, jugador: bool, antes: int) -> void:
@@ -204,6 +211,7 @@ func _correr() -> void:
 	Juego.combate_activo = true
 	_hud_antes = Interfaz.hud_visible
 	Interfaz.hud_visible = false
+	Interfaz.modo_combate(true)
 	Juego.bloquear()
 	for q in Juego.equipo: q.reiniciar_etapas()
 	if cfg.has("entrenador"):
@@ -246,6 +254,7 @@ func _correr() -> void:
 	Interfaz.cerrar_dialogo()
 	await _evoluciones()
 	Interfaz.hud_visible = _hud_antes
+	Interfaz.modo_combate(false)
 	terminado.emit(resultado)
 
 func _sacar_rival(c: Criatura) -> void:
@@ -304,7 +313,7 @@ func _turno() -> void:
 func _elegir_accion() -> Dictionary:
 	while true:
 		await Interfaz.decir_sin_esperar("¿Qué hará %s?" % activo.nombre())
-		var i: int = await Interfaz.menu("", ["Luchar", "Mochila", "Pokémon", "Huir"], false, "combate")
+		var i: int = await Interfaz.menu("", ["Luchar", "Mochila", "Pokémon", "Huir"], false, "combate", 0, 2)
 		match i:
 			0:
 				var m := await _menu_movs()
@@ -324,9 +333,12 @@ func _menu_movs() -> Dictionary:
 	for m in activo.movs:
 		if int(m["pp"]) > 0: sin_pp = false
 		var d: Dictionary = Datos.movimiento(String(m["id"]))
-		nombres.append("%s   %s  PP %d/%d" % [d.get("nombre", m["id"]), Datos.nombre_tipo(String(d.get("tipo", "normal"))), m["pp"], m["pp_max"]])
+		nombres.append(String(d.get("nombre", m["id"])))
 	if sin_pp: return {"id": "", "datos": FORCEJEO, "indice": -1}
-	var i: int = await Interfaz.menu("Movimientos", nombres, true, "combate")
+	var detalle := func(k: int) -> void:
+		var dm: Dictionary = Datos.movimiento(String(activo.movs[k]["id"]))
+		Interfaz.decir_sin_esperar("%s   PP %d/%d\n%s" % [Datos.nombre_tipo(String(dm.get("tipo", "normal"))), activo.movs[k]["pp"], activo.movs[k]["pp_max"], dm.get("descripcion", "")])
+	var i: int = await Interfaz.menu("", nombres, true, "combate", 0, 2, detalle)
 	if i < 0: return {}
 	if int(activo.movs[i]["pp"]) <= 0:
 		await _msg("¡No quedan PP para ese movimiento!", 0.9)

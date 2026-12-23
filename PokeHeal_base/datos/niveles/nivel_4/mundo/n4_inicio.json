@@ -1,22 +1,21 @@
 {
  "nombre": "Nivel 4 - inicio",
  "musica": "pueblo_paleta",
- "zonas": [
+ "puertas": [
   {
    "x": 5,
    "y": 8,
-   "w": 1,
-   "h": 1,
-   "acciones": [
-    {
-     "completar_nivel": 4
-    }
-   ]
+   "mapa": "n4_sala",
+   "a": [
+    6,
+    8
+   ],
+   "dir": "arriba"
   }
  ],
  "npcs": [
   {
-   "id": "guia",
+   "id": "n4_guia",
    "nombre": "Guía",
    "sprite": "npc_00",
    "x": 5,
@@ -25,8 +24,8 @@
    "dialogo": [
     "Este es el nivel 4: «Nivel 4 (por definir)».",
     "Responsable: Jordy Rivas.",
-    "Edita este mapa (datos/niveles/nivel_4/fuentes/n4_inicio.txt) o crea los tuyos.",
-    "Cuando el nivel esté listo, la salida de abajo lleva al siguiente."
+    "Los dos mapas de este nivel son una PLANTILLA: cámbialos a tu gusto.",
+    "Pasa por la puerta de abajo para ver los ejemplos de la sala siguiente."
    ]
   }
  ]

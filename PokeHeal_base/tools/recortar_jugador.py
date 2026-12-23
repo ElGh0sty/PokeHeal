@@ -21,6 +21,30 @@ def quitar_motas(v, minimo=15):
         if (etiquetas == i).sum() < minimo: a[etiquetas == i, 3] = 0
     return Image.fromarray(a, "RGBA")
 
+def separar_fotogramas(banda, esperados=3, hueco=2):
+    """Localiza los fotogramas de una fila por los huecos vacios entre ellos (las celdas de la hoja no son regulares).
+    Devuelve [(x0, x1)] o None si no encuentra el numero esperado."""
+    a = np.array(banda)[..., 3] > 0
+    ocupadas = a.any(axis=0)
+    tramos, x = [], 0
+    while x < len(ocupadas):
+        if ocupadas[x]:
+            ini = x
+            vacios = 0
+            while x < len(ocupadas) and vacios <= hueco:
+                vacios = 0 if ocupadas[x] else vacios + 1
+                x += 1
+            tramos.append((ini, x - vacios))
+        else: x += 1
+    tramos = [t for t in tramos if t[1] - t[0] >= 8]
+    return tramos if len(tramos) == esperados else None
+
+def centro_cabeza(v, filas=8):
+    a = np.array(v)[..., 3] > 0
+    ys = np.where(a.any(axis=1))[0]
+    xs = np.where(a[ys[0]:ys[0] + filas].any(axis=0))[0]
+    return (xs[0] + xs[-1]) / 2.0
+
 def hoja(origen, xs, ancho, bandas):
     img = Image.open(origen).convert("RGB")
     fondo = np.array(img.getpixel((0, 0)))
@@ -29,11 +53,16 @@ def hoja(origen, xs, ancho, bandas):
     img = Image.fromarray(rgba, "RGBA")
     salida = Image.new("RGBA", (96, 128), (0, 0, 0, 0))
     for fila, (y0, y1) in enumerate(bandas):
-        ventanas = [quitar_motas(img.crop((x, y0, x + ancho, y1))) for x in xs]
-        # la base de los pies es la misma para los 3 fotogramas de la fila
-        base = max(v.getbbox()[3] for v in ventanas)
+        banda = quitar_motas(img.crop((xs[0] - 3, y0, xs[-1] + ancho + 3, y1)))
+        tramos = separar_fotogramas(banda)
+        if tramos is None:
+            print("  aviso: fila %d sin huecos claros, se usan ventanas fijas" % fila)
+            tramos = [(x - xs[0] + 3, x - xs[0] + 3 + ancho) for x in xs]
+        ventanas = [quitar_motas(banda.crop((t0, 0, t1, banda.height)), 40) for t0, t1 in tramos]
+        base = max(v.getbbox()[3] for v in ventanas)      # los pies de los 3 fotogramas comparten base
         for k, v in enumerate(ventanas):
-            ox = k * 32 + (32 - ancho) // 2
+            ox = k * 32 + 16 - int(round(centro_cabeza(v)))   # cabeza siempre en el centro de la celda
+            ox = min(max(ox, k * 32), k * 32 + 32 - v.width)
             oy = fila * 32 + 31 - (base - 1)
             salida.alpha_composite(v, (ox, oy))
     return salida

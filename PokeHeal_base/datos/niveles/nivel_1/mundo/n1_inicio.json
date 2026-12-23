@@ -1,22 +1,21 @@
 {
  "nombre": "Nivel 1 - inicio",
  "musica": "pueblo_paleta",
- "zonas": [
+ "puertas": [
   {
    "x": 5,
    "y": 8,
-   "w": 1,
-   "h": 1,
-   "acciones": [
-    {
-     "completar_nivel": 1
-    }
-   ]
+   "mapa": "n1_sala",
+   "a": [
+    6,
+    8
+   ],
+   "dir": "arriba"
   }
  ],
  "npcs": [
   {
-   "id": "guia",
+   "id": "n1_guia",
    "nombre": "Guía",
    "sprite": "npc_00",
    "x": 5,
@@ -25,8 +24,8 @@
    "dialogo": [
     "Este es el nivel 1: «Nivel 1 (por definir)».",
     "Responsable: Angelo Espinoza.",
-    "Edita este mapa (datos/niveles/nivel_1/fuentes/n1_inicio.txt) o crea los tuyos.",
-    "Cuando el nivel esté listo, la salida de abajo lleva al siguiente."
+    "Los dos mapas de este nivel son una PLANTILLA: cámbialos a tu gusto.",
+    "Pasa por la puerta de abajo para ver los ejemplos de la sala siguiente."
    ]
   }
  ]

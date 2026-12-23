@@ -142,9 +142,14 @@ func _input(e: InputEvent) -> void:
 		if e.is_action_pressed("cancelar") or e.is_action_pressed("menu"): _fin_nav(-1)
 		return
 	var dentro_raton := e is InputEventMouseButton
-	if e.is_action_pressed("arriba") and not (e is InputEventKey and e.echo and false):
-		_mover_nav(-1); get_viewport().set_input_as_handled()
+	var cols: int = int(nav.get("columnas", 1))
+	if e.is_action_pressed("arriba"):
+		_mover_nav(-cols if cols > 1 else -1); get_viewport().set_input_as_handled()
 	elif e.is_action_pressed("abajo"):
+		_mover_nav(cols if cols > 1 else 1); get_viewport().set_input_as_handled()
+	elif cols > 1 and e.is_action_pressed("izquierda"):
+		_mover_nav(-1); get_viewport().set_input_as_handled()
+	elif cols > 1 and e.is_action_pressed("derecha"):
 		_mover_nav(1); get_viewport().set_input_as_handled()
 	elif e.is_action_pressed("aceptar"):
 		if not (e is InputEventKey and e.echo):
@@ -162,6 +167,10 @@ func _mover_nav(d: int) -> void:
 	var nav: Dictionary = _navs.back()
 	var n: int = nav["botones"].size()
 	var idx: int = nav["idx"]
+	if int(nav.get("columnas", 1)) > 1:       # cuadrícula: no da la vuelta, se queda en el borde
+		var nuevo: int = idx + d
+		if nuevo >= 0 and nuevo < n and (absi(d) > 1 or nuevo / int(nav["columnas"]) == idx / int(nav["columnas"])): _poner_idx(nuevo)
+		return
 	for i in n:
 		idx = (idx + d + n) % n
 		if not nav["botones"][idx].disabled or nav.get("incluir_desactivados", true): break
@@ -181,8 +190,8 @@ func _fin_nav(idx: int) -> void:
 	_nav_fin.emit(idx)
 
 ## Activa la navegación por teclado/ratón sobre una lista de botones y espera la elección.
-func _lista(botones: Array, cancelable: bool, inicio: int = 0, al_cambiar: Callable = Callable()) -> int:
-	var nav := {"botones": botones, "idx": clampi(inicio, 0, maxi(botones.size() - 1, 0)), "cancelable": cancelable, "cambio": al_cambiar}
+func _lista(botones: Array, cancelable: bool, inicio: int = 0, al_cambiar: Callable = Callable(), columnas: int = 1) -> int:
+	var nav := {"botones": botones, "idx": clampi(inicio, 0, maxi(botones.size() - 1, 0)), "cancelable": cancelable, "cambio": al_cambiar, "columnas": columnas}
 	_navs.append(nav)
 	for i in botones.size():
 		var b: Button = botones[i]
@@ -245,20 +254,31 @@ func decir_sin_esperar(texto: String, orador: String = "") -> void:
 	await get_tree().process_frame
 
 ## Menú de una sola columna en pantalla. Devuelve índice o -1 si se cancela.
-func menu(titulo: String, items: Array, cancelable: bool = true, posicion: String = "izquierda", inicio: int = 0) -> int:
+func menu(titulo: String, items: Array, cancelable: bool = true, posicion: String = "izquierda", inicio: int = 0, columnas: int = 1, al_cambiar: Callable = Callable()) -> int:
 	Juego.bloquear()
 	var p := _panel(posicion)
 	var v := VBoxContainer.new()
 	p.add_child(v)
 	if titulo != "":
 		var t := Label.new(); t.text = titulo; t.add_theme_color_override("font_color", Accesibilidad.color_titulo()); v.add_child(t)
+	var cont: Container = v
+	if columnas > 1:
+		var g := GridContainer.new(); g.columns = columnas
+		g.add_theme_constant_override("h_separation", 8); g.add_theme_constant_override("v_separation", 6)
+		v.add_child(g); cont = g
 	var bs: Array = []
 	for o in items:
-		var b := _boton(String(o)); v.add_child(b); bs.append(b)
-	var i: int = await _lista(bs, cancelable, inicio)
+		var b := _boton(String(o)); cont.add_child(b); bs.append(b)
+		if columnas > 1: b.custom_minimum_size = Vector2(190, 0)
+	var i: int = await _lista(bs, cancelable, inicio, al_cambiar, columnas)
 	p.queue_free()
 	Juego.desbloquear()
 	return i
+
+## En combate la caja de texto deja sitio a la derecha para el menú de acciones.
+func modo_combate(activo: bool) -> void:
+	_caja.offset_right = -(448.0 if activo else 24.0)
+	_lbl_texto.custom_minimum_size = Vector2(380 if activo else 860, 64)
 
 func aviso(texto: String, duracion: float = 2.0) -> void:
 	_aviso.text = texto

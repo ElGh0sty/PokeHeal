@@ -86,7 +86,7 @@ func _datos() -> void:
 	var pc := PanelCombate.new(true); add_child(pc)
 	var cc := Criatura.crear("004", 12); cc.hp = 10
 	pc.refrescar(cc); pc.poner_hp(5.0, cc); pc.poner_exp(0.5)
-	ok(pc._nivel.text == "Nv 12" and pc._ps_num.text.begins_with("5 /"), "panel de combate muestra nivel y PS")
+	ok(pc._nivel.text == "12" and pc._ps_actual.text == "5", "panel de combate muestra nivel y PS")
 	pc.queue_free()
 	var ie := IndicadorEquipo.new(); ie.poner([1, 2, 0])
 	ok(ie.custom_minimum_size.x > 60, "indicador de equipo ocupa sitio para 3 bolas")
@@ -172,9 +172,21 @@ func _juego() -> void:
 	for n in Niveles.lista():
 		var ini: Dictionary = n["inicio"]
 		ok(not Datos.cargar_mapa(String(ini["mapa"])).is_empty() and not Datos.cargar_mundo(String(ini["mapa"])).is_empty(), "nivel %d: mapa de inicio existe (%s)" % [n["numero"], ini["mapa"]])
+	for n in Niveles.lista():
+		var m2: String = "n%d_sala" % n["numero"]
+		ok(not Datos.cargar_mapa(m2).is_empty() and Datos.entrenadores.has("n%d_ejemplo" % n["numero"]), "nivel %d: plantilla completa (sala y entrenador)" % n["numero"])
 	await Niveles.ir(1, mundo)
 	ok(Juego.mapa == "n1_inicio", "ir al nivel 1 (%s)" % Juego.mapa)
 	mundo.jugador.poner(Vector2i(5, 7), "abajo")
+	mundo.jugador._intentar_paso("abajo")
+	await esperar_libre()
+	ok(Juego.mapa == "n1_sala", "la puerta del inicio lleva a la sala de ejemplo (%s)" % Juego.mapa)
+	mundo.jugador.poner(Vector2i(12, 5), "abajo")
+	mundo.jugador._intentar_paso("abajo")
+	await esperar_libre()
+	ok(Juego.mapa == "n1_sala" and not Juego.bandera("nivel_1_completo"), "la salida del nivel esta cerrada sin derrotar al entrenador")
+	Juego.poner_bandera("derrotado_n1_rival")
+	mundo.jugador.poner(Vector2i(12, 5), "abajo")
 	mundo.jugador._intentar_paso("abajo")
 	await esperar_libre()
 	ok(Juego.mapa == "n2_inicio" and Juego.bandera("nivel_1_completo"), "completar el nivel 1 lleva al nivel 2 (%s)" % Juego.mapa)
